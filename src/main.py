@@ -8,7 +8,7 @@ from reporter import write_billing_output, write_summary
 logging.basicConfig(
     filename="../logs/billing.log",
     level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
+    format="%(asctime)s | %(levelname)s | %(message)s"
 )
 
 def main():

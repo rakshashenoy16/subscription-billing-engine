@@ -42,3 +42,7 @@ billing_summary.json
 # -------------------------
 .DS_Store
 Thumbs.db
+# Coverage files
+.coverage
+coverage.xml
+htmlcov/
