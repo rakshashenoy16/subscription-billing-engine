@@ -10,11 +10,16 @@ def aggregate_usage(usage_records):
     for record in usage_records:
         try:
             date = datetime.strptime(record["usage_date"], "%Y-%m-%d")
+
             if date.year == TARGET_YEAR and date.month == TARGET_MONTH:
                 sub_id = record["subscription_id"]
                 data_used = float(record.get("data_used_gb", 0) or 0)
                 usage_map[sub_id] = usage_map.get(sub_id, 0) + data_used
+
         except Exception:
-            logging.warning("Invalid usage record skipped")
+            logging.warning(
+        f"Invalid usage record skipped | subscription_id={record.get('subscription_id')} | record={record}"
+    )
+            
 
     return usage_map
